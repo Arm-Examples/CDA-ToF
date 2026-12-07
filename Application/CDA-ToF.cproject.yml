@@ -1,0 +1,73 @@
+project:
+  misc:
+    - for-compiler: AC6
+      C:
+        - -D__MICROLIB
+      Link:
+        - --library_type=microlib
+  output:
+    type: [elf, hex]
+  define:
+    - STM32C562xx
+    - VL53L7CX_DISABLE_AMBIENT_PER_SPAD
+    - VL53L7CX_DISABLE_NB_SPADS_ENABLED
+    - VL53L7CX_DISABLE_NB_TARGET_DETECTED
+    - VL53L7CX_DISABLE_SIGNAL_PER_SPAD
+    - VL53L7CX_DISABLE_RANGE_SIGMA_MM
+    - VL53L7CX_DISABLE_REFLECTANCE_PERCENT
+    - VL53L7CX_DISABLE_MOTION_INDICATOR
+  add-path:
+    - $Pack(ARM::CMSIS)$/CMSIS/Driver/Include
+    - $Pack(STMicroelectronics::stm32c5xx_dfp)$/Include
+    - Board
+    - ../Firmware/stm32c5xx_drivers/hal
+    - ../Firmware/stm32c5xx_drivers/ll
+    - ../Firmware/stm32c5xx_drivers/os_port/no_os
+    - ../Dependencies/x-cube-tof1/Drivers/BSP/Components/vl53l7cx/porting
+    - ../Dependencies/x-cube-tof1/Drivers/BSP/Components/vl53l7cx/modules
+  components:
+    - component: ARM::CMSIS:CORE
+    - component: ARM::CMSIS Driver:USB Device:Custom
+    - component: ARM::CMSIS:OS Tick:SysTick
+    - component: ARM::CMSIS:RTOS2:Keil RTX5&Source
+    - component: SDS:Stream&CMSIS-RTOS2
+    - component: SDS:IO:USB&MDK USB
+    - component: USB&MDK:CORE
+    - component: USB&MDK:Device
+    - component: USB&MDK:Device:Custom Class
+  linker:
+    - regions: ../Firmware/project/user_modifiable/Device/STM32C562RET6/regions_NUCLEO-C562RE.h
+  groups:
+    - group: Device
+      files:
+        - file: $Pack(STMicroelectronics::stm32c5xx_dfp)$/Source/startup_stm32c562xx.c
+        - file: $Pack(STMicroelectronics::stm32c5xx_dfp)$/Source/Templates/system_stm32c5xx.c
+    - group: Application
+      files:
+        - file: main.c
+        - file: stream.c
+        - file: console.c
+
+    - group: Sensor
+      files:
+        - file: sensor.c
+        - file: platform.c
+        - file: Board/mx_i2c1.c
+        - file: ../Dependencies/x-cube-tof1/Drivers/BSP/Components/vl53l7cx/modules/vl53l7cx_api.c
+    - group: HAL
+      files:
+        - file: ../Firmware/stm32c5xx_drivers/hal/stm32c5xx_hal_i2c.c
+        - file: ../Firmware/stm32c5xx_drivers/hal/stm32c5xx_hal_gpio.c
+        - file: ../Firmware/stm32c5xx_drivers/hal/stm32c5xx_hal_rcc.c
+        - file: ../Firmware/stm32c5xx_drivers/hal/stm32c5xx_hal_dma.c
+        - file: ../Firmware/stm32c5xx_drivers/hal/stm32c5xx_hal_q.c
+        - file: ../Firmware/stm32c5xx_drivers/hal/stm32c5xx_hal_cortex.c
+
+
+    - group: USB HAL2
+      files:
+        - file: Board/usb_driver.c
+        - file: Board/mx_usb_drd_fs.c
+        - file: ../Firmware/stm32c5xx_drivers/hal/stm32c5xx_hal_pcd.c
+        - file: ../Firmware/stm32c5xx_drivers/hal/stm32c5xx_usb_drd_core.c
+
