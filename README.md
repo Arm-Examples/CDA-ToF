@@ -1,5 +1,5 @@
 # CDA-ToF (work in progress)
-This is a *Time of Flight* Sensor (ToF) example application using Synchronous Data Streaming (SDS) created by the CMSIS Developer Assistant (CDA). It is created for the ST [NUCLEO-C562RE](https://www.st.com/en/evaluation-tools/nucleo-c562re.html) evaluation board and the Time-of-Flight 8x8 multizone ranging sensor[X-NUCLEO-53L7A1](https://www.st.com/en/evaluation-tools/x-nucleo-53l7a1.html) expansion board connected on top of it, but the same method can be used for other microcontrollers and sensors.
+This is a *Time of Flight* Sensor (ToF) example application that uses Synchronous Data Streaming (SDS) and was created with the CMSIS Developer Assistant (CDA). It is designed for the ST [NUCLEO-C562RE](https://www.st.com/en/evaluation-tools/nucleo-c562re.html) evaluation board with an [X-NUCLEO-53L7A1](https://www.st.com/en/evaluation-tools/x-nucleo-53l7a1.html) expansion board mounted on top. The expansion board features an 8x8 multizone  Time-of-Flight (ToF) ranging sensor. The same approach can be used with other microcontrollers and sensors.
 
 
 ## Quick Start
@@ -48,13 +48,13 @@ https://www.st.com/resource/en/user_manual/um3038-a-guide-to-using-the-vl53l7cx-
 https://www.st.com/resource/en/product_presentation/x-nucleo-53l7a1-quick-start-guide.pdf
 https://www.st.com/resource/en/datasheet/vl53l7cx.pdf
  
-Create an implementation proposal and let me review it.
+Create an specification.md and let me review it.
 ```
 
 ### Implement
 
 ```txt
-Looks good to me. Start the implementation and test the application on the board which is connected to my PC.
+specification.md looks good. Start implementing and testing on the board which is connected.
 ```
 
 ### Project files
