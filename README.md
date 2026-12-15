@@ -11,7 +11,7 @@ You can follow the same steps with other sensors and microcontrollers.
 
 ## Quick Start
 
-Start using CDA in VS Code with these three easy steps:
+Start using CDA in VS Code with these steps:
 
 1. Install [Keil Studio](https://marketplace.visualstudio.com/items?itemName=Arm.keil-studio-pack).
 2. Install [CMSIS Developer Assistant](https://marketplace.visualstudio.com/items?itemName=Arm.cmsis-developer-assistant).
@@ -21,7 +21,7 @@ Start using CDA in VS Code with these three easy steps:
 
 ## Project Creation with CDA Prompts
 
-When this example was created, there was not board support pack (BSP) for the NUCLEO-C562RE board, and the device family pack (DFP) did not include manuals. The prompts therefore supplied links to the manuals and included hints to guide project setup.
+When this example was created, there was no board support pack (BSP) for the NUCLEO-C562RE board, and the device family pack (DFP) did not include manuals. The prompts therefore supplied links to the manuals and included hints to guide project setup.
 
 The project was created with CDA in three steps:
 
@@ -34,7 +34,7 @@ The following prompts were used to create this example:
 ### Specification
 
 ```txt
-I have a STM32 NUCLEO-C562RE board with a STM32C562RE MCU connected to my PC. 
+I have a STM32 NUCLEO-C562RE board with a STM32C562RE MCU connected to my PC.
 On its Arduino connector, a X-NUCLEO-53L7A1 expansion board is connected.
 This 8x8 multizone ToF sensor is connected to the I2C interface of the MCU.
 Capture distance and target status and validate it via SDS.
