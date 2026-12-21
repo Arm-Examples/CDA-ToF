@@ -92,8 +92,8 @@ tools-environment.yml
 # legacy intermediate project file
 *.cprj
 
-# SDS files
-*.[sS][dD][sS]
+# SDS files are required in this repo, so filter is commented
+#*.[sS][dD][sS]
 
 # FVP model generated files when using with SDS
 **/__pycache__/
