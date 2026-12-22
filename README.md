@@ -42,25 +42,31 @@ This 8x8 multizone ToF sensor is connected to the I2C interface of the MCU.
 Capture distance and target status and validate it via SDS.
 
 Create a new csolution project named CDA-ToF.
+Use Arm Compiler 6 (AC6) to build the project.
 Use latest CMSIS packs and build tools available, download it from offical sources.
 Use the on-board ST-Link for Flash download and debugging.
 Use RTX5 and SDS via USB for capturing the sensor stream.
 
 Before start implementing, create docs/specification.md file and let me review it.
 
-Here related manuals, you may download these:
-https://www.st.com/resource/en/user_manual/um3615-stm32c5-nucleo64-board-mb2213-stmicroelectronics.zip
-https://www.st.com/resource/en/user_manual/um3067-getting-started-with-the-xnucleo53l7a1-expansion-board-for-stm32-nucleo-based-on-the-vl53l7cx-stmicroelectronics.pdf
-https://www.st.com/resource/en/user_manual/um3038-a-guide-to-using-the-vl53l7cx-timeofflight-multizone-ranging-sensor-with-90-fov-stmicroelectronics.pdf
-https://www.st.com/resource/en/product_presentation/x-nucleo-53l7a1-quick-start-guide.pdf
-https://www.st.com/resource/en/datasheet/vl53l7cx.pdf
+You may download ST manuals UM3615, UM3067 and UM3038, the X-NUCLEO-53L7A1 quick start guide
+and the VL53L7CX datasheet.
 
 Use the CMSIS Developer Assistant in all stages.
 Select compatible tool versions and pin them in vcpkg-configuration.json.
 The STM32C5xx is supported by STM32CubeMX2 (installed on my computer), not by CubeMX.
- 
-For validation with SDS, create CDA-ToF.sdsio.yml and a separate stream metadata file that defines distance and target status as two 8 × 8 arrays.
+
+For validation with SDS, create CDA-ToF.sdsio.yml and a separate stream metadata file
+that defines distance and target status as two 8 × 8 arrays.
 ```
+
+**ST reference documents**
+
+- [UM3615 – STM32C5 Nucleo-64 board (ZIP)](https://www.st.com/resource/en/user_manual/um3615-stm32c5-nucleo64-board-mb2213-stmicroelectronics.zip)
+- [UM3067 – Getting started with the X-NUCLEO-53L7A1](https://www.st.com/resource/en/user_manual/um3067-getting-started-with-the-xnucleo53l7a1-expansion-board-for-stm32-nucleo-based-on-the-vl53l7cx-stmicroelectronics.pdf)
+- [UM3038 – VL53L7CX ranging sensor user guide](https://www.st.com/resource/en/user_manual/um3038-a-guide-to-using-the-vl53l7cx-timeofflight-multizone-ranging-sensor-with-90-fov-stmicroelectronics.pdf)
+- [X-NUCLEO-53L7A1 quick start guide](https://www.st.com/resource/en/product_presentation/x-nucleo-53l7a1-quick-start-guide.pdf)
+- [VL53L7CX datasheet](https://www.st.com/resource/en/datasheet/vl53l7cx.pdf)
 
 ### Implement
 
