@@ -11,13 +11,15 @@ volatile uint32_t frames_sent, frames_dropped, stream_ready;
 volatile int32_t stream_error;
 void stream_submit(const VL53L7CX_ResultsData *r) {
   Frame f;
-  /* Explicit serialization preserves zone order and excludes struct padding. */
+  /* Match Metadata/ToF.sds.yml in native zone order. All 64 little-endian
+     distances precede the 64 status bytes. The tick belongs to the SDS header. */
   for (unsigned i=0;i<64;i++) {
     uint16_t d=(uint16_t)r->distance_mm[i];
     f.payload[2*i]=(uint8_t)d; f.payload[2*i+1]=(uint8_t)(d>>8);
     f.payload[128+i]=r->target_status[i];
   }
   f.tick=osKernelGetTickCount();
+  /* Never block acquisition on a disconnected host or a full USB queue. */
   if (!stream_ready || osMessageQueuePut(queue,&f,0,0)!=osOK) frames_dropped++;
 }
 static void transport(void *arg) {
@@ -30,6 +32,7 @@ static void transport(void *arg) {
       if (!id) {
         sdsState=SDS_STATE_START;
         sdsFlagsModify(SDS_FLAG_START,SDS_FLAG_PLAYBACK);
+        /* Start each recording with fresh measurements only. */
         osMessageQueueReset(queue);
         id=sdsOpen("ToF",sdsModeWrite,stream_buffer,sizeof(stream_buffer));
         if (id) { sdsState=SDS_STATE_ACTIVE; stream_ready=1; }

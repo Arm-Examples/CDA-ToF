@@ -8,6 +8,7 @@ VL53L7CX_ResultsData sensor_results;
 volatile uint32_t sensor_stage, sensor_error, sensor_frames;
 extern void stream_submit(const VL53L7CX_ResultsData *r);
 
+/* RTX owns SysTick. Its 1 kHz tick also supplies millisecond timeouts to HAL and the sensor driver. */
 uint32_t HAL_GetTick(void) { return osKernelGetTickCount(); }
 uint32_t uwTickPrio = 15U;
 hal_status_t HAL_InitTick(hal_tick_freq_t freq, uint32_t priority) {
@@ -19,6 +20,7 @@ static int32_t read_sensor(uint16_t addr, uint16_t reg, uint8_t *data, uint16_t 
       HAL_I2C_MEM_ADDR_16BIT, data, size, 1000) == HAL_OK ? 0 : -1;
 }
 static int32_t write_sensor(uint16_t addr, uint16_t reg, uint8_t *data, uint16_t size) {
+  /* Split firmware uploads into consecutive register writes, advancing both addresses. */
   while (size) {
     uint16_t n = size > 256 ? 256 : size;
     if (HAL_I2C_MASTER_MemWrite(mx_i2c1_i2c_gethandle(), addr, reg,
@@ -38,11 +40,12 @@ int sensor_start(void) {
     .output_type=HAL_GPIO_OUTPUT_PUSHPULL, .pull=HAL_GPIO_PULL_NO,
     .speed=HAL_GPIO_SPEED_FREQ_LOW};
   HAL_GPIO_Init(HAL_GPIOB, HAL_GPIO_PIN_0 | HAL_GPIO_PIN_3 | HAL_GPIO_PIN_4, &gpio);
+  /* Hold I2C reset low (PB3) and raise power enable (PB0) and LPn (PB4). */
   HAL_GPIO_WritePin(HAL_GPIOB, HAL_GPIO_PIN_3, HAL_GPIO_PIN_RESET);
   HAL_GPIO_WritePin(HAL_GPIOB, HAL_GPIO_PIN_0 | HAL_GPIO_PIN_4, HAL_GPIO_PIN_SET);
   osDelay(20);
   if (!mx_i2c1_i2c_init()) return -1;
-  sensor.platform.address = 0x52;
+  sensor.platform.address = 0x52;  /* HAL expects the 7-bit address 0x29 shifted left by one. */
   sensor.platform.Read = read_sensor;
   sensor.platform.Write = write_sensor;
   sensor.platform.GetTick = ticks;
@@ -56,7 +59,10 @@ int sensor_start(void) {
   sensor_stage = 4;
   sensor_error = vl53l7cx_set_resolution(&sensor, VL53L7CX_RESOLUTION_8X8);
   sensor_error |= vl53l7cx_set_ranging_frequency_hz(&sensor, 10);
-  sensor_error |= vl53l7cx_start_ranging(&sensor);
+  /* Continuous ranging improves sensitivity to weak returns at the cost of power. */
+  sensor_error |= vl53l7cx_set_ranging_mode(&sensor, VL53L7CX_RANGING_MODE_CONTINUOUS);
+  if (sensor_error) return -4;
+  sensor_error = vl53l7cx_start_ranging(&sensor);
   if (sensor_error) return -4;
   sensor_stage = 5;
   return 0;

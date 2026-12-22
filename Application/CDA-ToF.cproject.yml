@@ -11,14 +11,14 @@ project:
     - STM32C562xx
     - VL53L7CX_DISABLE_AMBIENT_PER_SPAD
     - VL53L7CX_DISABLE_NB_SPADS_ENABLED
-    - VL53L7CX_DISABLE_NB_TARGET_DETECTED
+    # Keep target counts enabled so the VL53L7CX driver reports 255 for empty zones.
     - VL53L7CX_DISABLE_SIGNAL_PER_SPAD
     - VL53L7CX_DISABLE_RANGE_SIGMA_MM
     - VL53L7CX_DISABLE_REFLECTANCE_PERCENT
     - VL53L7CX_DISABLE_MOTION_INDICATOR
   add-path:
     - $Pack(ARM::CMSIS)$/CMSIS/Driver/Include
-    - $Pack(STMicroelectronics::stm32c5xx_dfp)$/Include
+    - ../Dependencies/stm32c5xx_dfp/Include
     - Board
     - ../Firmware/stm32c5xx_drivers/hal
     - ../Firmware/stm32c5xx_drivers/ll
@@ -38,10 +38,12 @@ project:
   linker:
     - regions: ../Firmware/project/user_modifiable/Device/STM32C562RET6/regions_NUCLEO-C562RE.h
   groups:
+    # Device sources and headers copied unchanged from STMicroelectronics::stm32c5xx_dfp@2.2.0.
+    # Paths under Dependencies/stm32c5xx_dfp mirror the installed pack.
     - group: Device
       files:
-        - file: $Pack(STMicroelectronics::stm32c5xx_dfp)$/Source/startup_stm32c562xx.c
-        - file: $Pack(STMicroelectronics::stm32c5xx_dfp)$/Source/Templates/system_stm32c5xx.c
+        - file: ../Dependencies/stm32c5xx_dfp/Source/startup_stm32c562xx.c
+        - file: ../Dependencies/stm32c5xx_dfp/Source/Templates/system_stm32c5xx.c
     - group: Application
       files:
         - file: main.c
